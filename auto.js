@@ -50,7 +50,7 @@ function createBot() {
     const bot = mineflayer.createBot({
         host: 'aemine.vn',
         port: 25565,
-        username: 'Fonggggg', 
+        username: 'MyCapCap', 
         version: '1.12.2',
         viewDistance: 'tiny', 
         checkTimeoutInterval: 60000,
@@ -70,7 +70,7 @@ function createBot() {
             isLoggingIn = true;
             console.log('[Hub] Đã kết nối server, chuẩn bị đăng nhập...');
             await sleep(2000);
-            bot.chat('/dn Windvu@2_1_9_3'); 
+            bot.chat('/dn Awnhon'); 
             console.log('[Hub] Đã gửi lệnh login! Đang nghe ngóng...');
             botState = 'FIRST_LOGIN';
         }
@@ -90,7 +90,7 @@ function createBot() {
 
         // 1.5. LÌ LỢM ĐĂNG NHẬP
         if (lowerMsg.includes('đăng nhập bằng lệnh: /dn') || lowerMsg.includes('vui lòng đăng nhập')) {
-            setTimeout(() => bot.chat('/dn Windvu@2_1_9_3'), 1500); 
+            setTimeout(() => bot.chat('/dn Awnhon'), 1500); 
         }
 
         // ==========================================
@@ -318,14 +318,7 @@ async function startFarmingProcess(bot) {
         
         console.log('[Farm] Đã nhích đúng vị trí, ngồi xuống nhập định!');
         failCount = 0; 
-        // AUTO KIT TÂN THỦ
-        if (antiAfkLoop) clearInterval(antiAfkLoop);
-        antiAfkLoop = setInterval(() => {
-            if (botState === 'FARMING' && !isComboRunning && !isKilledAndStop) { // Thêm điều kiện khóa kit nếu đã chết
-                bot.chat('/kit tanthu');
-                console.log(`[${new Date().toLocaleTimeString()}] [Anti-AFK] Đã gõ /kit tanthu!`);
-            }
-        }, 600000);
+        
         
     } catch (err) {
         console.log('[Farm] Lỗi:', err.message);
